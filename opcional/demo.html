@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Pinchín · DEMO</title>
-<meta name="app-version" content="1.1.0">
+<meta name="app-version" content="1.1.1">
 <meta name="theme-color" content="#3b2a1e">
 <meta name="description" content="Cuida a Pinchín y aprende a sumar y restar jugando con frutas">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -705,7 +705,7 @@ body{background:#3b2a1e}
       <div class="right">
         <button id="streakBtn" class="chip" aria-label="Racha">🔥 <b id="streak">0</b></button>
         <button id="badgeBtn" class="chip" aria-label="Medallas">🏅 <b id="badges">0</b></button>
-        <button id="coinBtn" class="chip" aria-label="Monedas">🪙 <b id="coins">0</b></button>
+        <button id="coinBtn" class="chip" aria-label="Monedas">💰 <b id="coins">0</b></button>
         <button id="setBtn" class="chip" aria-label="Ajustes">⚙️</button>
       </div>
     </div>
@@ -756,13 +756,13 @@ body{background:#3b2a1e}
         <text id="glassesEl" x="100" y="127" text-anchor="middle" font-size="74"></text>
         <text id="hatEl" x="100" y="60" text-anchor="middle" font-size="54"></text>
         <text id="palEl" x="22" y="194" text-anchor="middle" font-size="30" class="pal-hop"></text>
-        <text class="headfly hide" id="headFly" x="100" y="40" text-anchor="middle" font-size="22">🪰</text>
+        <text class="headfly hide" id="headFly" x="100" y="40" text-anchor="middle" font-size="22">🦟</text>
         <circle class="snotb" cx="107" cy="121" r="7"/>
         <g class="stink"><path d="M62 46 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M100 30 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M138 46 q-7 -9 0 -18 q7 -9 0 -18"/></g>
       </svg>
     </div></div></div>
-    <div id="poop"><span>💩</span><i>🪰</i><i>🪰</i></div>
-    <div id="flies"><span>🪰</span><span>🪰</span></div>
+    <div id="poop"><span>💩</span><i>🦟</i><i>🦟</i></div>
+    <div id="flies"><span>🦟</span><span>🦟</span></div>
     <div id="bubble" class="hidden"></div>
     <div id="fx"></div>
     <div id="water"></div>
@@ -895,10 +895,10 @@ const FOODS=[
 ];
 const MIN_FOOD=Math.min(...FOODS.filter(f=>!f.sweet).map(f=>f.price)),BREAD_CD=60*60000;
 const ROOMS={
-  cocina:{name:'Cocina',icon:'🍎',decor:[['🪟',8,8,62],['🕰️',78,8,42],['🪴',3,58,56],['🧺',86,64,38]]},
-  bano:{name:'Baño',icon:'🛁',decor:[['🪞',10,10,56],['🚿',80,6,52],['🧴',5,64,40],['🦆',86,70,34]]},
-  dormitorio:{name:'Dormitorio',icon:'🛏️',decor:[['🖼️',10,10,48],['🪟',72,8,62],['🛏️',2,56,72],['🧸',84,64,44]]},
-  juegos:{name:'Jugar',icon:'🏠',decor:[['🎈',8,8,52],['🍏',80,10,40],['🧩',5,66,40],['🪀',86,68,36]]},
+  cocina:{name:'Cocina',icon:'🍎',decor:[['🏞️',8,8,62],['🕰️',78,8,42],['🌿',3,58,56],['🧺',86,64,38]]},
+  bano:{name:'Baño',icon:'🛁',decor:[['🧽',10,10,56],['🚿',80,6,52],['🧴',5,64,40],['🦆',86,70,34]]},
+  dormitorio:{name:'Dormitorio',icon:'🛏️',decor:[['🖼️',10,10,48],['🏞️',72,8,62],['🛏️',2,56,72],['🧸',84,64,44]]},
+  juegos:{name:'Jugar',icon:'🏠',decor:[['🎈',8,8,52],['🍏',80,10,40],['🧩',5,66,40],['🎲',86,68,36]]},
   estadio:{name:'Estadio',icon:'🏟️',decor:[['📣',4,8,38],['🚩',90,60,34],['⚽',6,70,34]]}
 };
 const VOICES=[
@@ -1266,14 +1266,14 @@ function renderActions(){
       a.appendChild(b);
     }
     FOODS.forEach(f=>{const b=document.createElement('button'),n=(S.cesta||{})[f.e]||0;b.className='food'+(f.sweet?' sweet':'');b.title=f.name;
-      b.innerHTML=`<span class="fe">${f.e}</span><span class="price">${n?'🧺 '+n:'🪙 '+f.price}</span>`;b.onclick=()=>feed(f,b);a.appendChild(b);});
+      b.innerHTML=`<span class="fe">${f.e}</span><span class="price">${n?'🧺 '+n:'💰 '+f.price}</span>`;b.onclick=()=>feed(f,b);a.appendChild(b);});
   }else if(room==='bano'){
     a.classList.add('fit');
-    a.innerHTML=`<button class="act ${soapOn?'on':''}" id="soapBtn">🧼<span>Jabón${soapPaid?'':' · 🪙'+SOAP_PRICE}</span></button><button class="act" id="showerBtn">🚿<span>Ducha</span></button><div class="hint">${soapOn?'Frota con el dedo':'Jabón y luego ducha'}</div>`;
+    a.innerHTML=`<button class="act ${soapOn?'on':''}" id="soapBtn">🧼<span>Jabón${soapPaid?'':' · 💰'+SOAP_PRICE}</span></button><button class="act" id="showerBtn">🚿<span>Ducha</span></button><div class="hint">${soapOn?'Frota con el dedo':'Jabón y luego ducha'}</div>`;
     $('#soapBtn').onclick=toggleSoap;$('#showerBtn').onclick=shower;
   }else if(room==='dormitorio'){
     a.classList.add('fit');
-    a.innerHTML=`<button class="act ${S.sleeping?'on':''}" id="lampBtn">${S.sleeping?'💡<span>Encender</span>':'🌙<span>Apagar</span>'}</button><button class="act" id="pilaBtn">🔋<span>Pila · 🪙${PILA_PRICE}</span></button><button class="act" id="classBtn">🤫<span>Silencio</span></button><button class="act" id="wardBtn">👕<span>Armario</span></button>`;
+    a.innerHTML=`<button class="act ${S.sleeping?'on':''}" id="lampBtn">${S.sleeping?'💡<span>Encender</span>':'🌙<span>Apagar</span>'}</button><button class="act" id="pilaBtn">🔋<span>Pila · 💰${PILA_PRICE}</span></button><button class="act" id="classBtn">🤫<span>Silencio</span></button><button class="act" id="wardBtn">👕<span>Armario</span></button>`;
     $('#pilaBtn').onclick=usePila;
     $('#classBtn').onclick=enterClass;
     $('#lampBtn').onclick=toggleLamp;$('#wardBtn').onclick=()=>openShop('colores');
@@ -1318,7 +1318,7 @@ function touchPet(p){
 function usePila(){
   if(busy)return;
   if(S.needs.energia>=95){say('¡Ya tengo mucha energía! 😄');sfx('bad');return;}
-  if(S.coins<PILA_PRICE){toast(`Te faltan ${PILA_PRICE-S.coins} monedas 🪙 · ¡Gana más jugando!`);sfx('bad');return;}
+  if(S.coins<PILA_PRICE){toast(`Te faltan ${PILA_PRICE-S.coins} monedas 💰 · ¡Gana más jugando!`);sfx('bad');return;}
   S.coins-=PILA_PRICE;S.needs.energia=100;S.tiredSaid=0;sfx('level');fxPet('⚡',100,40);
   say('¡Energía al máximo! 🔋',2400);toast('🔋 Pila puesta: energía al máximo');updateUI();save();renderActions();
 }
@@ -1326,7 +1326,7 @@ function usePila(){
 let lastBreadSig='';
 function breadState(){
   const wait=Math.ceil((BREAD_CD-(Date.now()-(S.breadAt||0)))/60000);
-  return{show:S.coins<MIN_FOOD&&S.needs.hambre<97&&!Object.values(S.cesta||{}).some(v=>v>0),wait,free:wait<=0||S.needs.hambre<10};
+  return{show:S.coins<MIN_FOOD&&S.needs.hambre<97,wait,free:wait<=0||S.needs.hambre<10};
 }
 const breadSig=()=>{const b=breadState();return b.show+'|'+b.free+'|'+(b.free?0:b.wait);};
 function feed(f,btn){
@@ -1361,7 +1361,7 @@ function toggleSoap(){
   if(busy)return;
   if(!soapOn&&S.needs.higiene>=99){say('¡Ya estoy limpio! ✨');return;}
   if(!soapOn&&!soapPaid){
-    if(S.coins<SOAP_PRICE){toast(`El jabón cuesta ${SOAP_PRICE} 🪙. ¡Gana más jugando! 🎮`);sfx('bad');return;}
+    if(S.coins<SOAP_PRICE){toast(`El jabón cuesta ${SOAP_PRICE} 💰. ¡Gana más jugando! 🎮`);sfx('bad');return;}
     S.coins-=SOAP_PRICE;soapPaid=true;sfx('coin');updateUI();save();
   }
   soapOn=!soapOn;sfx('click');renderActions();
@@ -1460,7 +1460,7 @@ function classLoop(t){
   else if(c.awake&&c.quiet>4)noiseSleep();
   if(!c.awake){
     c.silent+=dt;c.run+=dt;c.coinAcc+=dt;if(c.run>S.stats.silentBest)S.stats.silentBest=Math.floor(c.run);
-    if(c.coinAcc>=60){c.coinAcc-=60;S.coins++;sfx('coin');fxPet('+1 🪙',100,40);updateUI();save();}
+    if(c.coinAcc>=60){c.coinAcc-=60;S.coins++;sfx('coin');fxPet('+1 💰',100,40);updateUI();save();}
   }
   $('#classStats').textContent=`🤫 Silencio ${mmss(c.silent)} · 😠 Despertares ${c.wakes}`;
   requestAnimationFrame(classLoop);
@@ -1557,7 +1557,7 @@ function markDaily(){
   const today=dayKey();if(S.streak.last===today)return;
   S.streak.n=S.streak.last===dayKey(-1)?S.streak.n+1:1;S.streak.last=today;
   const bonus=Math.min(20,4+S.streak.n);earn(bonus);
-  toast(`🔥 Racha de ${S.streak.n} ${S.streak.n===1?'día':'días'} · +${bonus} 🪙`);
+  toast(`🔥 Racha de ${S.streak.n} ${S.streak.n===1?'día':'días'} · +${bonus} 💰`);
 }
 function miss(key){S.mistakes[key]=Math.min(6,(S.mistakes[key]||0)+2);}
 function hit(key){if(S.mistakes[key]){S.mistakes[key]--;if(S.mistakes[key]<=0)delete S.mistakes[key];}}
@@ -1598,13 +1598,13 @@ function getDaily(){
 }
 function renderDaily(){
   const el=$('#dailyChip');if(!el)return;const d=getDaily();
-  el.innerHTML=d.done?'✅ Reto de hoy':`🎯 Reto: ${HOUSES[d.h].e} ${MODES[d.m].ic.replace(/<[^>]+>/g,'')} ${'●'.repeat(d.l)} · 🪙×2`;el.classList.toggle('done',!!d.done);
+  el.innerHTML=d.done?'✅ Reto de hoy':`🎯 Reto: ${HOUSES[d.h].e} ${MODES[d.m].ic.replace(/<[^>]+>/g,'')} ${'●'.repeat(d.l)} · 💰×2`;el.classList.toggle('done',!!d.done);
 }
 function openDaily(){
   const d=getDaily();
   openPanel(`<div class="ghead"><b>🎯 Reto del día</b><button class="x" data-x>✕</button></div>
     <div class="sub" style="text-align:center;font-size:19px">${d.done?'✅ ¡Reto de hoy superado! Mañana habrá otro.':`Juega a <b>${HOUSES[d.h].name}</b>, <b>${MODES[d.m].name}</b>, nivel <b>${d.l}</b>, y supéralo.`}</div>
-    ${d.done?'':`<div class="sub" style="text-align:center">🎁 Premio: <b>monedas ×2</b> + <b>${DAILY_BONUS} 🪙</b></div>`}
+    ${d.done?'':`<div class="sub" style="text-align:center">🎁 Premio: <b>monedas ×2</b> + <b>${DAILY_BONUS} 💰</b></div>`}
     <div class="btns">${d.done?'<button class="btn primary" data-x>Vale</button>':'<button class="btn primary" id="dGo">▶ Jugar el reto</button>'}</div>`);
   hablar(d.done?'¡Reto de hoy superado!':'Reto del día. '+HOUSES[d.h].voz+', '+MODES[d.m].voz+', nivel '+NUM[d.l]+'.');
   if(!d.done)$('#dGo').onclick=()=>{sfx('pop');if(!houseOpen(d.h)||!lvOpen(d.h,d.m,d.l)){toast('🔒 Aún no está abierto');return;}tryPlay(()=>startRound(d.h,d.m,d.l));};
@@ -1846,7 +1846,7 @@ function exRight(g,btn){
     ex.lock=true;sfx('ok');g.res.push(!ex.failed);if(!ex.failed){g.ok++;S.stats.ok=(S.stats.ok||0)+1;}
     const c=LV_RATE[g.l];g.coins+=ex.failed?0:c;
     if(btn)btn.classList.add('hl');else{const bk=$('#bank');if(bk)bk.classList.add('okz','ok');}
-    const msg=$('#gMsg');if(msg)msg.innerHTML=`✅ ${pick(['¡Muy bien!','¡Genial!','¡Bravo!','¡Eso es!'])}${ex.failed?'':` +${c} 🪙`}`;
+    const msg=$('#gMsg');if(msg)msg.innerHTML=`✅ ${pick(['¡Muy bien!','¡Genial!','¡Bravo!','¡Eso es!'])}${ex.failed?'':` +${c} 💰`}`;
     hablar(`${pick(['¡Muy bien!','¡Genial!','¡Bravo!','¡Eso es!'])} ${opVoz(g.h,ex.a,ex.b)}, ${NUM[ex.res]}.`);
     jump();setTempFace('laugh',900);
     g.i++;setTimeout(()=>nextEx(g),2300);
@@ -1875,14 +1875,14 @@ function finishRound(g){
   const fruit=pick(FOODS.filter(f=>!f.sweet&&f.e!=='🥛')),nFr=firstPass?3:pass?1:0;
   if(nFr){S.cesta[fruit.e]=(S.cesta[fruit.e]||0)+nFr;extra.push(`🧺 +${nFr} ${fruit.e} para Pinchín`);}
   // reto del día
-  const d=getDaily();if(!d.done&&pass&&d.h===h&&d.m===m&&d.l===l){d.done=true;coins=coins*2+DAILY_BONUS;extra.push(`🎯 ¡Reto del día superado! Monedas ×2 y +${DAILY_BONUS} 🪙`);}
+  const d=getDaily();if(!d.done&&pass&&d.h===h&&d.m===m&&d.l===l){d.done=true;coins=coins*2+DAILY_BONUS;extra.push(`🎯 ¡Reto del día superado! Monedas ×2 y +${DAILY_BONUS} 💰`);}
   const gifts=checkGifts();gifts.forEach(a=>extra.push(`🎁 ¡Regalo nuevo: ${a.e} ${a.name}! Míralo en el armario`));
   earn(coins);S.needs.diversion=clamp(S.needs.diversion+14,0,100);S.needs.energia=clamp(S.needs.energia-6,0,100);S.needs.hambre=clamp(S.needs.hambre-3,0,100);
   addXP(8+g.ok);markDaily();save();updateUI();
   const msg=pass?(firstPass?'¡Nivel superado!':'¡Muy bien!'):st===1?'¡Casi! Inténtalo otra vez':'¡Sigue practicando!';
   openPanel(`<div class="result"><div class="ptitle">🏠${HOUSES[h].e} ${MODES[h==='s'?m:m].name} · ${'●'.repeat(l)}</div>
     <div class="rstars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="reward">${msg}</div><div>Aciertos a la primera: <b>${g.ok}</b> de 10</div>
-    ${extra.map(x=>`<div class="gift">${x}</div>`).join('')}<div class="reward">+${coins} 🪙 · +${8+g.ok} XP</div>
+    ${extra.map(x=>`<div class="gift">${x}</div>`).join('')}<div class="reward">+${coins} 💰 · +${8+g.ok} XP</div>
     <div class="rbtns"><button class="btn ${pass&&l<3?'':'primary wide'}" id="again">🔁 Otra vez</button>${pass&&l<3?`<button class="btn primary" id="gNext">⏭️ Nivel ${l+1}</button>`:''}<button class="btn wide" id="gMenu">🏠 Volver</button></div></div>`,'',()=>openHouse(h));
   sfx(pass?'level':'ok');if(firstPass)fanfare(false);
   hablar(msg+(gifts.length?' ¡Tienes un regalo nuevo!':''));
@@ -1894,7 +1894,7 @@ function finishRound(g){
   if(cloudLinked())setTimeout(()=>cloudSync(),1500);
 }
 function checkAchievements(){
-  ACHS.forEach(a=>{if(!S.achievements.includes(a.id)&&a.test()){S.achievements.push(a.id);earn(10);toast(`🏆 Logro: ${a.e} ${a.name} · +10 🪙`);sfx('badge');jump();}});
+  ACHS.forEach(a=>{if(!S.achievements.includes(a.id)&&a.test()){S.achievements.push(a.id);earn(10);toast(`🏆 Logro: ${a.e} ${a.name} · +10 💰`);sfx('badge');jump();}});
   save();updateUI();
 }
 
@@ -1982,7 +1982,7 @@ function addXP(n){
   S.xp+=n;let up=false;
   while(S.xp>=xpNeed(S.level)){S.xp-=xpNeed(S.level);S.level++;S.coins+=10;up=true;}
   if(up){
-    sfx('level');toast(`⭐ ¡${S.name} sube al nivel ${S.level}! +10 🪙`);jump();
+    sfx('level');toast(`⭐ ¡${S.name} sube al nivel ${S.level}! +10 💰`);jump();
     for(let i=0;i<6;i++)setTimeout(()=>fxPet(pick(['🎉','✨','⭐']),100,40),i*120);
     if(stageOf(S.level)>before){applyGrow();toast(`🌱 ¡${S.name} ha crecido! Ya es ${GROW_NAME[stageOf(S.level)]}`);}
   }
@@ -2020,13 +2020,13 @@ function openShop(tab){shopTab=tab||shopTab;renderShop();}
 function renderShop(keep){
   const pn=$('#panel'),y0=keep&&pn&&pn.querySelector('.shopPrev')&&!$('#overlay').classList.contains('hidden')?pn.scrollTop:0;
   const items=shopItems(shopTab);
-  openPanel(`<div class="ghead"><b>👕 Armario</b><span>🪙 ${S.coins}</span><button class="x" data-x>✕</button></div>
+  openPanel(`<div class="ghead"><b>👕 Armario</b><span>💰 ${S.coins}</span><button class="x" data-x>✕</button></div>
     <div class="tabs">${SHOP_TABS.map(([id,l])=>`<button class="tab ${shopTab===id?'on':''}" data-t="${id}">${l}</button>`).join('')}</div>
     <div class="shopPrev"></div>
     ${shopTab==='regalos'?'<div class="sub" style="text-align:center">🎁 Los regalos se ganan superando niveles en las casas</div>':''}
     ${shopTab==='futbol'?`<div class="sub" style="text-align:center">⚽ Haz paradas de portero en el 🏟️ estadio (llevas ${S.fut.saves} 🧤)</div>${FUT_ACC[0].ok()?`<div class="kitcol">Camiseta: ${KIT_COLS.map(c=>`<button class="kc ${S.kit.col===c?'on':''}" data-t="col" data-k="${c}" style="background:${c}" aria-label="Color"></button>`).join('')}</div><div class="kitcol kitnum">Dorsal: <button id="knm">−</button><b>${S.kit.num}</b><button id="knp">+</button></div>`:''}${FUT_ACC[1].ok()?`<div class="kitcol">Guantes: ${GLOVE_COLS.map(c=>`<button class="kc ${S.kit.glove===c?'on':''}" data-t="glove" data-k="${c}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>`:''}${FUT_ACC[2].ok()?`<div class="kitcol">Botas: ${BOOT_COLS.map(c=>`<button class="kc ${S.kit.boot===c?'on':''}" data-t="boot" data-k="${c}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>`:''}`:''}
     <div class="grid">${items.map((it,i)=>{const owned=!it.price||S.owned.includes(it.key);
-      const tag=it.locked?'🔒 '+it.lockText:it.eq?(it.toggle?'Puesto ✓ (quitar)':'Puesto ✓'):owned?'Elegir':'🪙 '+it.price;
+      const tag=it.locked?'🔒 '+it.lockText:it.eq?(it.toggle?'Puesto ✓ (quitar)':'Puesto ✓'):owned?'Elegir':'💰 '+it.price;
       return`<button class="item ${it.eq?'eq':''} ${it.locked?'locked':''}" data-i="${i}"><div class="thumb">${it.thumb}</div><div class="iname">${it.name}</div><div class="tag">${tag}</div></button>`;}).join('')}</div>`);
   $('.shopPrev').appendChild(cleanClone());
   if(y0)$('#panel').scrollTop=y0;
@@ -2038,7 +2038,7 @@ function renderShop(keep){
     if(it.locked){sfx('bad');toast('🔒 '+it.lockText);return;}
     const owned=!it.price||S.owned.includes(it.key);
     if(!owned){
-      if(S.coins<it.price){sfx('bad');toast(`Te faltan ${it.price-S.coins} monedas 🪙`);return;}
+      if(S.coins<it.price){sfx('bad');toast(`Te faltan ${it.price-S.coins} monedas 💰`);return;}
       S.coins-=it.price;S.owned.push(it.key);sfx('coin');toast(`¡Has comprado: ${it.name}!`);
     }else sfx('click');
     if(!(it.eq&&!it.toggle))it.equip();
@@ -2215,14 +2215,14 @@ function stadiumResult(kind,mode,cs,valid,again,menu,extra){
   B.games++;if(rec)B.best[mode]=cs;
   const wrec=valid&&(!w[wk2]||cs<w[wk2]);if(wrec)w[wk2]=cs;
   const lines=extra.slice();
-  if(rec&&old)lines.unshift(`🏅 ¡Nuevo récord! ${fmtT(cs)} (antes ${fmtT(old)}) · +10 🪙`);else if(rec)lines.unshift(`🏅 Tu primer récord: ${fmtT(cs)}`);else if(wrec)lines.unshift(`📅 ¡Tu mejor tiempo de la semana!`);
+  if(rec&&old)lines.unshift(`🏅 ¡Nuevo récord! ${fmtT(cs)} (antes ${fmtT(old)}) · +10 💰`);else if(rec)lines.unshift(`🏅 Tu primer récord: ${fmtT(cs)}`);else if(wrec)lines.unshift(`📅 ¡Tu mejor tiempo de la semana!`);
   const coins=valid?12+(rec&&old?10:0):3;
   earn(coins);S.needs.diversion=clamp(S.needs.diversion+18,0,100);S.needs.energia=clamp(S.needs.energia-8,0,100);S.needs.hambre=clamp(S.needs.hambre-4,0,100);
   addXP(12);markDaily();save();updateUI();checkAchievements();
   if(rec&&old)fanfare(false);
   openPanel(`<div class="result"><div class="ptitle">${kind==='fut'?'⚽ Portero':'🏀 Baloncesto'} · ${mode==='n'?'123 Números':'🍎2 Frutas y números'}</div>
     <div class="rstars">${valid?'⏱️':'🙂'}</div><div class="reward clock" style="font-size:34px">${valid?fmtT(cs):'¡Otra vez será!'}</div>
-    ${lines.map(x=>`<div class="gift">${x}</div>`).join('')}<div class="sub">${B.best[mode]?'Tu récord: '+fmtT(B.best[mode]):''}</div><div class="reward">+${coins} 🪙</div>
+    ${lines.map(x=>`<div class="gift">${x}</div>`).join('')}<div class="sub">${B.best[mode]?'Tu récord: '+fmtT(B.best[mode]):''}</div><div class="reward">+${coins} 💰</div>
     <div class="rbtns"><button class="btn primary" id="again">🔁 Otra vez</button><button class="btn" id="gMenu">📋 Menú</button>${cloudLinked()?'<button class="btn wide" id="rkGo">🏆 Ranking</button>':''}</div></div>`,'',menu);
   hablar(rec?'¡Nuevo récord!':valid?'¡Muy bien!':'¡Otra vez será!');
   $('#again').onclick=()=>tryPlay(again);$('#gMenu').onclick=menu;
@@ -2418,7 +2418,7 @@ const QUIRKS={
   rascar(){qStart(1800);setTempFace('happy',1000);qFx('scratch',900);sfx('scratch');say('Qué picazón… 😖',1800);},
   olor(){qStart(3600);const sv=$('#petSvg');sv.classList.add('stinkon');setTempFace('peste',3200);sfx('buah');say('¡Buah, qué peste! 🤢 ¡Necesito un baño!',3200);setTimeout(()=>sv.classList.remove('stinkon'),3200);},
   mosca(){qStart(4200);const sv=$('#petSvg'),hf=$('#headFly'),ey=$('#eyesOpen');hf.classList.remove('hide');sv.classList.add('flyland');ey.classList.add('lookup');sfx('buzz');say('Eh… ¿qué hay en mi cabeza? 👀',2800);
-    setTimeout(()=>{hf.classList.add('hide');sv.classList.remove('flyland');ey.classList.remove('lookup');fxPet('🪰',110,30);},3600);},
+    setTimeout(()=>{hf.classList.add('hide');sv.classList.remove('flyland');ey.classList.remove('lookup');fxPet('🦟',110,30);},3600);},
   bostezo(){const moco=Math.random()<.45;qStart(moco?4800:2600);setTempFace('yawn',2000);sfx('yawn');say('¡Aaaaah! 🥱',1800);
     if(moco){const sv=$('#petSvg');setTimeout(()=>{sv.classList.add('snot');setTimeout(()=>sfx('pop'),2000);setTimeout(()=>sv.classList.remove('snot'),2400);},2000);}},
   cabeceo(){qStart(3200);setTempFace('sleep',1900);qFx('nod',2600);setTimeout(()=>{sfx('boing');say('¡No estaba dormido! 😳',2200);},2300);},
@@ -2557,7 +2557,7 @@ function gradCheck(){}
 $('#godBtn').onclick=()=>{
   if(cloudGod){godApply();}else{NEEDS.forEach(k=>{S.needs[k]=100;});S.coins=999999;S.sickUntil=0;}
   cloudSig=null;if(S.sleeping)wake('¡Listo! Todo rellenado ☀️');
-  sfx('level');clearTempFace();refreshFace();updateUI();save();renderActions();toast(cloudGod?'🔋 Todo rellenado (modo profe)':'🔋 ¡Barras llenas y 999999 🪙!');
+  sfx('level');clearTempFace();refreshFace();updateUI();save();renderActions();toast(cloudGod?'🔋 Todo rellenado (modo profe)':'🔋 ¡Barras llenas y 999999 💰!');
 };
 /* Juntar dos progresos quedándose SIEMPRE con lo mayor, campo a campo. «a» pone la identidad (nombre, aspecto, monedas). */
 function mergeProg(a,b){

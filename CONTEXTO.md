@@ -50,3 +50,5 @@ Acciones POST (`text/plain`): `clase {f}` → nombres; `alta {f,n}`; `sync {f,c,
 - Comprobar en GitHub Pages con `?diag` y con alumnos reales (voz en línea en la red del cole).
 - Si la voz en línea está bloqueada en el cole, grabar MP3 cortos (números 1–10, «más», «menos», frases) y servirlos desde el repo.
 - Ajustar niveles/criterios tras verlo con los niños (valores en `LV_MAX`, `LV_RATE`, regla `errs<=2`).
+
+- **v1.1.1:** el pan de emergencia sale aunque haya fruta en la cesta. Emojis que Windows 10 dibuja como cuadrado vacío (Emoji 13+) sustituidos por otros universales: 🪙→💰, 🪰→🦟, 🪟→🏞️, 🪴→🌿, 🪞→🧽, 🪀→🎲. **No usar emojis de Emoji 13 o posteriores** (rango U+1FA70–1FAFF y similares).
