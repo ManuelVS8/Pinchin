@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>La casa de Pinchín</title>
-<meta name="app-version" content="1.0.9">
+<meta name="app-version" content="1.1.0">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3b2a1e">
 <meta name="description" content="Cuida a Pinchín y aprende a sumar y restar jugando con frutas">
@@ -935,7 +935,7 @@ const LV_MAX=[0,5,7,10],LV_RATE=[0,2,3,4];
 const stars=(h,m,l)=>((S.med[h]||{})[m]||{})[l]||0;
 const passed=(h,m,l)=>stars(h,m,l)>=2;
 const lvOpen=(h,m,l)=>l===1||passed(h,m,l-1)||passed(h,m,l);
-const houseOpen=h=>h==='s'||['f','m','n'].some(m=>passed('s',m,3));
+const houseOpen=h=>true;   // las dos casas están abiertas desde el principio; lo que se desbloquea son los niveles de cada una
 const nMedals=()=>['s','r'].reduce((t,h)=>t+['f','m','n'].reduce((u,m)=>u+[1,2,3].filter(l=>passed(h,m,l)).length,0),0);
 const stadiumOpen=()=>['m','n'].some(m=>passed('s',m,3))&&['m','n'].some(m=>passed('r',m,3));
 const trophyOk=()=>passed('s','n',3)&&passed('r','n',3);
@@ -1258,10 +1258,11 @@ function renderActions(){
     return;
   }
   if(room==='cocina'){
-    if(S.coins<MIN_FOOD&&S.needs.hambre<97&&!Object.values(S.cesta||{}).some(v=>v>0)){
-      const wait=Math.ceil((BREAD_CD-(Date.now()-(S.breadAt||0)))/60000),b=document.createElement('button');b.className='food';
+    const bs=breadState();lastBreadSig=breadSig();
+    if(bs.show){
+      const wait=bs.wait,b=document.createElement('button');b.className='food';
       b.title='Pan de emergencia';
-      if(wait>0){b.style.opacity='.55';b.innerHTML=`<span class="fe">🍞</span><span class="price">en ${wait} min</span>`;b.onclick=()=>{sfx('bad');toast(`🍞 El pan estará listo en ${wait} min. ¡Gana monedas jugando!`);};}
+      if(!bs.free){b.style.opacity='.55';b.innerHTML=`<span class="fe">🍞</span><span class="price">en ${wait} min</span>`;b.onclick=()=>{sfx('bad');toast(`🍞 El pan estará listo en ${wait} min. ¡Gana monedas jugando!`);};}
       else{b.innerHTML=`<span class="fe">🍞</span><span class="price">¡Gratis!</span>`;b.onclick=()=>{if(busy)return;S.breadAt=Date.now();feed({e:'🍞',name:'Pan',price:0,food:25},b);setTimeout(renderActions,50);};}
       a.appendChild(b);
     }
@@ -1322,6 +1323,13 @@ function usePila(){
   S.coins-=PILA_PRICE;S.needs.energia=100;S.tiredSaid=0;sfx('level');fxPet('⚡',100,40);
   say('¡Energía al máximo! 🔋',2400);toast('🔋 Pila puesta: energía al máximo');updateUI();save();renderActions();
 }
+// Pan de emergencia: sin monedas ni frutas y con hambre. Una vez por hora, pero si tiene tanta hambre que no puede jugar (<10) siempre está disponible, para que nunca se quede bloqueado
+let lastBreadSig='';
+function breadState(){
+  const wait=Math.ceil((BREAD_CD-(Date.now()-(S.breadAt||0)))/60000);
+  return{show:S.coins<MIN_FOOD&&S.needs.hambre<97&&!Object.values(S.cesta||{}).some(v=>v>0),wait,free:wait<=0||S.needs.hambre<10};
+}
+const breadSig=()=>{const b=breadState();return b.show+'|'+b.free+'|'+(b.free?0:b.wait);};
 function feed(f,btn){
   ensureAudio();if(busy)return;
   if(S.needs.hambre>=97){say('¡Estoy lleno! 😮‍💨');sfx('bad');return;}
@@ -1558,7 +1566,7 @@ function hit(key){if(S.mistakes[key]){S.mistakes[key]--;if(S.mistakes[key]<=0)de
 /* ---------- Logros ---------- */
 const ACHS=[
   {id:'first',e:'🌟',name:'Primer nivel',desc:'Supera tu primer nivel',test:()=>nMedals()>=1},
-  {id:'suma',e:'➕',name:'Casa de la suma',desc:'Termina la suma en un modo',test:()=>houseOpen('r')},
+  {id:'suma',e:'➕',name:'Casa de la suma',desc:'Termina la suma en un modo',test:()=>['f','m','n'].some(m=>passed('s',m,3))},
   {id:'resta',e:'➖',name:'Casa de la resta',desc:'Termina la resta en un modo',test:()=>['f','m','n'].some(m=>passed('r',m,3))},
   {id:'todas',e:'🏅',name:'Todas las medallas',desc:'Supera los 18 niveles',test:()=>nMedals()>=18},
   {id:'trofeo',e:'🏆',name:'Campeón de números',desc:'Termina las dos casas en «Números»',test:()=>trophyOk()},
@@ -2444,6 +2452,7 @@ function burpAct(){
 function tick(){
   const now=Date.now(),m=(now-lastTick)/60000;lastTick=now;
   decay(m,false);touchBudget=Math.min(15,touchBudget+m*6);tickCount++;nagCount++;
+  if(tickCount%3===0&&room==='cocina'&&!busy&&!classMode&&!overlayOpen()&&breadSig()!==lastBreadSig)renderActions();   // el pan aparece solo cuando hace falta
   if(S.sleeping&&S.needs.energia>=100&&!classMode)wake('¡Buenos días! He dormido genial ☀️');
   if(S.sleeping&&room==='dormitorio'&&tickCount%2===0)fxPet('💤',140,40);
   if(S.sleeping&&tickCount%20===0&&!overlayOpen()&&!classMode)sleepTalk();
